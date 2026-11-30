@@ -191,6 +191,7 @@ Use the local URL displayed in the terminal to open the application.
 ## 11. Application Screenshots
 
 <img width="1832" height="950" alt="Screenshot 2026-11-30 162655" src="https://github.com/user-attachments/assets/22aae6cd-a007-4adb-86ca-cfd92e458808" />
+<img width="1821" height="954" alt="Screenshot 2026-11-30 162711" src="https://github.com/user-attachments/assets/7d1b49ec-34ae-418e-b8d8-b76e59c54133" />
 
 
 ## 12. Learning Outcomes
