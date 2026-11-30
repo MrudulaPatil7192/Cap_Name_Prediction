@@ -83,40 +83,10 @@ DEFAULT_COLLEGE_NAMES = {
     23: "Agnel Charities Fr. C. Rodrigues Institute, Vashi",
 }
 
-DEFAULT_GENDER_NAMES = {0: "Female", 1: "Male", 2: "Other"}
-DEFAULT_CATEGORY_NAMES = {
-    0: "OPEN / GOPEN",
-    1: "OBC",
-    2: "EWS",
-    3: "SC",
-    4: "ST",
-    5: "NT-A / VJ",
-    6: "NT-B",
-    7: "NT-C",
-    8: "NT-D",
-    9: "SEBC",
-}
-DEFAULT_SEAT_NAMES = {
-    0: "GOPENS",
-    1: "LOPENS",
-    2: "GOBCS",
-    3: "LOBCS",
-    4: "GSCS",
-    5: "LSCS",
-    6: "GSTS",
-    7: "LSTS",
-    8: "GSEBCS",
-    9: "LSEBCS",
-    25: "TFWS / CAP Seat",
-}
-
 
 def load_label_maps():
     course_map = dict(DEFAULT_COURSE_NAMES)
     college_map = dict(DEFAULT_COLLEGE_NAMES)
-    gender_map = dict(DEFAULT_GENDER_NAMES)
-    category_map = dict(DEFAULT_CATEGORY_NAMES)
-    seat_map = dict(DEFAULT_SEAT_NAMES)
 
     mapping_json_path = os.path.join(BASE_DIR, "mappings.json")
     if os.path.exists(mapping_json_path):
@@ -127,12 +97,6 @@ def load_label_maps():
                 course_map.update({int(k): str(v) for k, v in raw["courses"].items()})
             if isinstance(raw.get("colleges"), dict):
                 college_map.update({int(k): str(v) for k, v in raw["colleges"].items()})
-            if isinstance(raw.get("genders"), dict):
-                gender_map.update({int(k): str(v) for k, v in raw["genders"].items()})
-            if isinstance(raw.get("categories"), dict):
-                category_map.update({int(k): str(v) for k, v in raw["categories"].items()})
-            if isinstance(raw.get("seats"), dict):
-                seat_map.update({int(k): str(v) for k, v in raw["seats"].items()})
         except Exception:
             pass
 
@@ -152,10 +116,10 @@ def load_label_maps():
             except Exception:
                 pass
 
-    return course_map, college_map, gender_map, category_map, seat_map
+    return course_map, college_map
 
 
-COURSE_MAP, COLLEGE_MAP, GENDER_MAP, CATEGORY_MAP, SEAT_MAP = load_label_maps()
+COURSE_MAP, COLLEGE_MAP = load_label_maps()
 
 
 def format_course_name(class_id: int) -> str:
@@ -282,8 +246,6 @@ HTML_TEMPLATE = """
             box-shadow: 0 6px 14px rgba(0,0,0,0.12);
         }
         .pbi-card-teal { border-top-color: var(--accent-secondary); }
-        .pbi-card-coral { border-top-color: var(--accent-tertiary); }
-        .pbi-card-slate { border-top-color: var(--accent-quaternary); }
         .pbi-input {
             background-color: var(--bg-canvas);
             color: var(--text-main);
@@ -305,10 +267,10 @@ HTML_TEMPLATE = """
     <!-- TOP POWER BI RIBBON HEADER -->
     <header class="pbi-topbar px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-md">
         <div class="flex items-center space-x-3">
-            <div id="biBadge" class="bg-[#F2C811] text-black font-extrabold px-2.5 py-1 rounded text-sm tracking-wide">BI</div>
+            <div class="bg-[#F2C811] text-black font-extrabold px-2.5 py-1 rounded text-sm tracking-wide">BI</div>
             <div>
                 <h1 class="text-lg font-bold tracking-tight">MHT-CET College & Course Predictor</h1>
-                <p class="text-xs opacity-75">Named Institute + Course Inference • Interactive Color Theme & Probability Slicer</p>
+                <p class="text-xs opacity-75">Selected Branch Lock & Named Institute Match • Interactive BI Slicer</p>
             </div>
         </div>
 
@@ -348,8 +310,8 @@ HTML_TEMPLATE = """
                 <label class="block text-xs font-semibold uppercase opacity-75 mb-1.5">Prediction Mode</label>
                 <select id="mode" onchange="toggleInputs(); runPrediction();"
                     class="pbi-input w-full rounded-md px-3 py-2 text-sm font-medium">
+                    <option value="college" selected>Predict College for Selected Branch</option>
                     <option value="both">Two-Stage (Course ➔ College)</option>
-                    <option value="college">Predict College (Given Course)</option>
                     <option value="course">Predict Course (Given College)</option>
                 </select>
             </div>
@@ -405,10 +367,10 @@ HTML_TEMPLATE = """
             </div>
 
             <div id="courseInputBox" class="mb-4">
-                <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Input Course</label>
+                <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Select Branch / Course</label>
                 <select id="known_course" onchange="runPrediction()" class="pbi-input w-full rounded-md px-2.5 py-1.5 text-sm">
                     {% for cid, cname in course_options %}
-                    <option value="{{ cid }}" {% if cid == 3 %}selected{% endif %}>{{ cid }} - {{ cname }}</option>
+                    <option value="{{ cid }}" {% if cid == 0 %}selected{% endif %}>{{ cid }} - {{ cname }}</option>
                     {% endfor %}
                 </select>
             </div>
@@ -433,35 +395,25 @@ HTML_TEMPLATE = """
             <!-- COMBINED COLLEGE + COURSE BANNER -->
             <div class="pbi-panel rounded-lg border p-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider opacity-65">Top Predicted College + Branch Match</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider opacity-65">Predicted College + Selected Branch Match</span>
                     <h2 id="comboMatchTitle" class="text-base sm:text-lg font-extrabold mt-0.5">Loading match...</h2>
                 </div>
-                <span id="comboMatchBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900 self-start md:self-center">
-                    Two-Stage Inference
+                <span id="modeBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900 self-start md:self-center">
+                    Selected Branch Active
                 </span>
             </div>
 
-            <!-- KPI CARDS ROW -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <!-- 2 KPI CARDS ROW (CONFIDENCE CARDS REMOVED) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div class="pbi-card p-5">
                     <p class="text-xs font-bold uppercase opacity-65">Predicted Institute</p>
-                    <p id="kpiClgName" class="text-lg font-extrabold mt-1 leading-snug">--</p>
+                    <p id="kpiClgName" class="text-xl font-extrabold mt-1 leading-snug">--</p>
                     <p id="kpiClgId" class="text-xs opacity-60 mt-1 font-mono">Class ID: --</p>
                 </div>
                 <div class="pbi-card pbi-card-teal p-5">
-                    <p class="text-xs font-bold uppercase opacity-65">Predicted Course</p>
-                    <p id="kpiCourseName" class="text-lg font-extrabold mt-1 leading-snug">--</p>
+                    <p class="text-xs font-bold uppercase opacity-65">Branch / Course</p>
+                    <p id="kpiCourseName" class="text-xl font-extrabold mt-1 leading-snug">--</p>
                     <p id="kpiCourseId" class="text-xs opacity-60 mt-1 font-mono">Class ID: --</p>
-                </div>
-                <div class="pbi-card pbi-card-coral p-5">
-                    <p class="text-xs font-bold uppercase opacity-65">College Confidence</p>
-                    <p id="kpiClgConf" class="text-3xl font-extrabold mt-1">--%</p>
-                    <p class="text-xs opacity-60 mt-1">Top-1 Random Forest Probability</p>
-                </div>
-                <div class="pbi-card pbi-card-slate p-5">
-                    <p class="text-xs font-bold uppercase opacity-65">Course Confidence</p>
-                    <p id="kpiCourseConf" class="text-3xl font-extrabold mt-1">--%</p>
-                    <p class="text-xs opacity-60 mt-1">Top-1 Random Forest Probability</p>
                 </div>
             </div>
 
@@ -531,6 +483,9 @@ HTML_TEMPLATE = """
             const mode = document.getElementById('mode').value;
             document.getElementById('courseInputBox').style.display = (mode === 'course') ? 'none' : 'block';
             document.getElementById('clgInputBox').style.display = (mode === 'college') ? 'none' : 'block';
+            document.getElementById('modeBadge').innerText =
+                mode === 'college' ? 'Selected Branch Locked' :
+                mode === 'both' ? 'Two-Stage Inference' : 'Course Prediction Mode';
         }
 
         function shortLabel(text, maxLen = 34) {
@@ -563,8 +518,6 @@ HTML_TEMPLATE = """
             document.getElementById('kpiClgId').innerText = 'Class ID: ' + data.pred_clg;
             document.getElementById('kpiCourseName').innerText = data.pred_course_name;
             document.getElementById('kpiCourseId').innerText = 'Class ID: ' + data.pred_course;
-            document.getElementById('kpiClgConf').innerText = data.clg_conf;
-            document.getElementById('kpiCourseConf').innerText = data.course_conf;
 
             const chartOpts = {
                 indexAxis: 'y',
@@ -661,7 +614,6 @@ def _predict_with_model(model, row_values, name_formatter):
     arr = np.asarray([row_values], dtype=float)
     pred_id = int(model.predict(arr)[0])
     probs = model.predict_proba(arr)[0]
-    conf = f"{float(np.max(probs)) * 100:.1f}%"
     top_idx = np.argsort(probs)[::-1][:10]
     top_items = []
     for i in top_idx:
@@ -671,7 +623,7 @@ def _predict_with_model(model, row_values, name_formatter):
             "name": name_formatter(cid),
             "prob": round(float(probs[i] * 100), 2),
         })
-    return pred_id, name_formatter(pred_id), conf, top_items
+    return pred_id, name_formatter(pred_id), top_items
 
 
 @app.route("/")
@@ -690,41 +642,44 @@ def index():
 @app.route("/api/predict", methods=["POST"])
 def predict():
     data = request.get_json(force=True) or {}
-    mode = data.get("mode", "both")
+    mode = data.get("mode", "college")
     merit_no = float(data.get("merit_no", 12477))
     percentile = float(data.get("percentile", 72.7))
     gender = int(data.get("gender", 1))
     category = int(data.get("category", 3))
     seat_allotted = int(data.get("seat_allotted", 25))
-    known_course = int(data.get("known_course", 3))
+    known_course = int(data.get("known_course", 0))
     known_clg = int(data.get("known_clg", 2))
 
     top_clgs, top_courses = [], []
-    clg_conf, course_conf = "N/A", "N/A"
     pred_clg, pred_course = known_clg, known_course
     pred_clg_name = format_college_name(known_clg)
     pred_course_name = format_course_name(known_course)
 
     if mode == "course":
         course_row = [merit_no, percentile, gender, category, seat_allotted, known_clg]
-        pred_course, pred_course_name, course_conf, top_courses = _predict_with_model(
+        pred_course, pred_course_name, top_courses = _predict_with_model(
             course_model, course_row, format_course_name
         )
 
     elif mode == "college":
         clg_row = [merit_no, percentile, gender, category, seat_allotted, known_course]
-        pred_clg, pred_clg_name, clg_conf, top_clgs = _predict_with_model(
+        pred_clg, pred_clg_name, top_clgs = _predict_with_model(
             clg_model, clg_row, format_college_name
+        )
+        course_row = [merit_no, percentile, gender, category, seat_allotted, pred_clg]
+        _, _, top_courses = _predict_with_model(
+            course_model, course_row, format_course_name
         )
 
     else:
         course_row = [merit_no, percentile, gender, category, seat_allotted, known_clg]
-        pred_course, pred_course_name, course_conf, top_courses = _predict_with_model(
+        pred_course, pred_course_name, top_courses = _predict_with_model(
             course_model, course_row, format_course_name
         )
 
         clg_row = [merit_no, percentile, gender, category, seat_allotted, pred_course]
-        pred_clg, pred_clg_name, clg_conf, top_clgs = _predict_with_model(
+        pred_clg, pred_clg_name, top_clgs = _predict_with_model(
             clg_model, clg_row, format_college_name
         )
 
@@ -734,8 +689,6 @@ def predict():
         "pred_course": pred_course,
         "pred_course_name": pred_course_name,
         "combo_match": build_combo_label(pred_clg_name, pred_course_name),
-        "clg_conf": clg_conf,
-        "course_conf": course_conf,
         "top_clgs": top_clgs,
         "top_courses": top_courses,
         "feature_importance": {
