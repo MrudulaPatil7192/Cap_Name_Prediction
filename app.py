@@ -142,7 +142,7 @@ def build_combo_label(college_name: str, course_name: str) -> str:
 
 
 # ---------------------------------------------------------
-# 3. FRONTEND DASHBOARD (POWER BI + MULTI-THEME STUDIO)
+# 3. MODERN INTERACTIVE DASHBOARD (EXPLICIT SUBMIT MODE)
 # ---------------------------------------------------------
 HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -150,200 +150,217 @@ HTML_TEMPLATE = """
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MHT-CET Admission AI | Power BI Analytics Studio</title>
+    <title>MHT-CET Admission AI | Modern Analytics Studio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg-canvas: #F3F2F1;
+            --bg-canvas: #F4F6FA;
             --bg-surface: #FFFFFF;
             --bg-sidebar: #FFFFFF;
-            --text-main: #201F1E;
-            --text-muted: #605E5C;
-            --border-subtle: #E1DFDD;
-            --header-bg: linear-gradient(90deg, #111111 0%, #222222 100%);
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-subtle: #E2E8F0;
+            --header-bg: linear-gradient(105deg, #0F172A 0%, #1E293B 55%, #0F172A 100%);
             --header-text: #FFFFFF;
-            --accent-primary: #F2C811;
-            --accent-secondary: #01B8AA;
-            --accent-tertiary: #FD625E;
-            --accent-quaternary: #374649;
+            --accent-primary: #F59E0B;
+            --accent-secondary: #0D9488;
+            --accent-tertiary: #6366F1;
+            --accent-quaternary: #334155;
+            --glass-bg: rgba(255, 255, 255, 0.78);
         }
 
         body[data-theme="ocean"] {
-            --bg-canvas: #EEF6FB;
+            --bg-canvas: #EDF5FC;
             --bg-surface: #FFFFFF;
-            --bg-sidebar: #F8FCFF;
-            --text-main: #0F2942;
-            --text-muted: #4A6B8A;
-            --border-subtle: #CFE2F3;
-            --header-bg: linear-gradient(90deg, #092540 0%, #124E78 100%);
+            --bg-sidebar: #F8FBFF;
+            --text-main: #0B2545;
+            --text-muted: #4A6FA5;
+            --border-subtle: #D5E5F7;
+            --header-bg: linear-gradient(105deg, #0B2545 0%, #134074 60%, #13315C 100%);
             --header-text: #FFFFFF;
-            --accent-primary: #00A8E8;
-            --accent-secondary: #007EA7;
-            --accent-tertiary: #FF7B54;
-            --accent-quaternary: #1B4965;
+            --accent-primary: #0EA5E9;
+            --accent-secondary: #0284C7;
+            --accent-tertiary: #38BDF8;
+            --accent-quaternary: #1E3A8A;
         }
 
         body[data-theme="emerald"] {
-            --bg-canvas: #EFF8F5;
+            --bg-canvas: #EEF8F4;
             --bg-surface: #FFFFFF;
             --bg-sidebar: #F7FCFA;
-            --text-main: #102A23;
-            --text-muted: #476A60;
-            --border-subtle: #C8E6DC;
-            --header-bg: linear-gradient(90deg, #0A2E24 0%, #145342 100%);
+            --text-main: #062C22;
+            --text-muted: #426E60;
+            --border-subtle: #C7E7DA;
+            --header-bg: linear-gradient(105deg, #062C22 0%, #0F513E 60%, #114232 100%);
             --header-text: #FFFFFF;
             --accent-primary: #10B981;
-            --accent-secondary: #0D9488;
-            --accent-tertiary: #F59E0B;
-            --accent-quaternary: #1E3A34;
+            --accent-secondary: #059669;
+            --accent-tertiary: #34D399;
+            --accent-quaternary: #064E3B;
         }
 
         body[data-theme="midnight"] {
-            --bg-canvas: #0E131F;
-            --bg-surface: #161E31;
-            --bg-sidebar: #131B2E;
-            --text-main: #F1F5F9;
+            --bg-canvas: #090D16;
+            --bg-surface: #111827;
+            --bg-sidebar: #0D1320;
+            --text-main: #F8FAFC;
             --text-muted: #94A3B8;
-            --border-subtle: #26334D;
-            --header-bg: linear-gradient(90deg, #090D16 0%, #17223B 100%);
+            --border-subtle: #1E293B;
+            --header-bg: linear-gradient(105deg, #05080F 0%, #111C33 60%, #172554 100%);
             --header-text: #F8FAFC;
-            --accent-primary: #F2C811;
+            --accent-primary: #FBBF24;
             --accent-secondary: #2DD4BF;
-            --accent-tertiary: #FB7185;
-            --accent-quaternary: #818CF8;
+            --accent-tertiary: #818CF8;
+            --accent-quaternary: #64748B;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-canvas);
             color: var(--text-main);
             transition: background-color 0.25s ease, color 0.25s ease;
         }
-        .pbi-topbar {
+        .studio-topbar {
             background: var(--header-bg);
             color: var(--header-text);
             border-bottom: 3px solid var(--accent-primary);
         }
-        .pbi-sidebar {
+        .studio-sidebar {
             background-color: var(--bg-sidebar);
             border-color: var(--border-subtle);
         }
-        .pbi-panel {
+        .studio-card {
             background-color: var(--bg-surface);
-            border-color: var(--border-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.07);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
-        .pbi-card {
-            background-color: var(--bg-surface);
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            border-top: 4px solid var(--accent-primary);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .pbi-card:hover {
+        .studio-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
         }
-        .pbi-card-teal { border-top-color: var(--accent-secondary); }
-        .pbi-input {
+        .kpi-accent-gold { border-top: 4px solid var(--accent-primary); }
+        .kpi-accent-teal { border-top: 4px solid var(--accent-secondary); }
+        .studio-input {
             background-color: var(--bg-canvas);
             color: var(--text-main);
             border: 1px solid var(--border-subtle);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        .pbi-input:focus {
+        .studio-input:focus {
             outline: none;
             border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 22%, transparent);
         }
         .theme-pill.active {
             outline: 2px solid #FFFFFF;
-            transform: scale(1.12);
+            outline-offset: 2px;
+            transform: scale(1.15);
+        }
+        .btn-primary-action {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, color-mix(in srgb, var(--accent-primary) 82%, #000000) 100%);
+            color: #0F172A;
+        }
+        .btn-primary-action:hover {
+            filter: brightness(1.04);
+            transform: translateY(-1px);
         }
         input[type="range"] { accent-color: var(--accent-primary); }
     </style>
 </head>
 <body data-theme="pbi" class="min-h-screen flex flex-col">
 
-    <!-- TOP POWER BI RIBBON HEADER -->
-    <header class="pbi-topbar px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-md">
-        <div class="flex items-center space-x-3">
-            <div class="bg-[#F2C811] text-black font-extrabold px-2.5 py-1 rounded text-sm tracking-wide">BI</div>
+    <!-- TOP HEADER -->
+    <header class="studio-topbar px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+        <div class="flex items-center space-x-3.5">
+            <div class="bg-[#F59E0B] text-slate-950 font-extrabold px-3 py-1.5 rounded-lg text-sm tracking-wider shadow">
+                CET AI
+            </div>
             <div>
-                <h1 class="text-lg font-bold tracking-tight">MHT-CET College & Course Predictor</h1>
-                <p class="text-xs opacity-75">Selected Branch Lock & Named Institute Match • Interactive BI Slicer</p>
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">MHT-CET College & Course Predictor</h1>
+                <p class="text-xs opacity-75">Complete All Inputs & Click "Generate Recommendations" to Update Charts</p>
             </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-            <!-- Color Combination Switcher -->
-            <div class="flex items-center space-x-2 bg-black/25 px-3 py-1.5 rounded-full border border-white/15">
-                <span class="text-[11px] font-semibold uppercase tracking-wider opacity-85">Theme:</span>
-                <button type="button" onclick="setTheme('pbi')" title="Power BI Gold & Teal"
-                    class="theme-pill active w-4 h-4 rounded-full bg-[#F2C811] border border-black/30 cursor-pointer transition" data-t="pbi"></button>
-                <button type="button" onclick="setTheme('ocean')" title="Ocean Blue"
-                    class="theme-pill w-4 h-4 rounded-full bg-[#00A8E8] border border-black/30 cursor-pointer transition" data-t="ocean"></button>
-                <button type="button" onclick="setTheme('emerald')" title="Emerald Forest"
-                    class="theme-pill w-4 h-4 rounded-full bg-[#10B981] border border-black/30 cursor-pointer transition" data-t="emerald"></button>
-                <button type="button" onclick="setTheme('midnight')" title="Midnight Dark BI"
-                    class="theme-pill w-4 h-4 rounded-full bg-[#6366F1] border border-white/40 cursor-pointer transition" data-t="midnight"></button>
+            <!-- Theme Switcher -->
+            <div class="flex items-center space-x-2 bg-white/10 backdrop-blur px-3.5 py-1.5 rounded-full border border-white/15">
+                <span class="text-[11px] font-bold uppercase tracking-wider opacity-85">Palette:</span>
+                <button type="button" onclick="setTheme('pbi')" title="Amber & Teal"
+                    class="theme-pill active w-4 h-4 rounded-full bg-[#F59E0B] cursor-pointer transition" data-t="pbi"></button>
+                <button type="button" onclick="setTheme('ocean')" title="Deep Ocean"
+                    class="theme-pill w-4 h-4 rounded-full bg-[#0EA5E9] cursor-pointer transition" data-t="ocean"></button>
+                <button type="button" onclick="setTheme('emerald')" title="Emerald Mint"
+                    class="theme-pill w-4 h-4 rounded-full bg-[#10B981] cursor-pointer transition" data-t="emerald"></button>
+                <button type="button" onclick="setTheme('midnight')" title="Midnight Slate"
+                    class="theme-pill w-4 h-4 rounded-full bg-[#818CF8] cursor-pointer transition" data-t="midnight"></button>
             </div>
 
-            <span class="text-xs bg-emerald-900/60 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full">
-                ● Models Active
+            <span id="statusBadge" class="text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full">
+                ● Ready
             </span>
         </div>
     </header>
 
     <!-- MAIN WORKSPACE -->
     <div class="flex-1 flex flex-col lg:flex-row">
-        <!-- LEFT SLICER PANE -->
-        <aside class="pbi-sidebar w-full lg:w-80 border-r p-5 shadow-sm flex-shrink-0">
-            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 mb-4">
-                <h2 class="text-sm font-bold uppercase tracking-wider opacity-85">🎛️ Slicers & Inputs</h2>
-                <button type="button" onclick="runPrediction()"
-                    class="text-xs bg-[#111111] hover:opacity-90 text-[#F2C811] font-semibold px-3 py-1.5 rounded transition cursor-pointer">
-                    Refresh
+        <!-- LEFT INPUT FORM (DOES NOT AUTO-PREDICT ON CHANGE) -->
+        <aside class="studio-sidebar w-full lg:w-88 xl:w-96 border-r p-5 sm:p-6 flex-shrink-0 space-y-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+                <div>
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider">Candidate & CAP Inputs</h2>
+                    <p id="pendingBanner" class="text-[11px] text-amber-600 font-semibold hidden mt-0.5">
+                        Unsaved input changes — click Generate to update bars
+                    </p>
+                </div>
+                <button type="button" onclick="resetDefaults()"
+                    class="text-xs font-semibold px-2.5 py-1 rounded-md border border-[var(--border-subtle)] hover:opacity-80 cursor-pointer">
+                    Reset
                 </button>
             </div>
 
-            <div class="mb-4">
-                <label class="block text-xs font-semibold uppercase opacity-75 mb-1.5">Prediction Mode</label>
-                <select id="mode" onchange="toggleInputs(); runPrediction();"
-                    class="pbi-input w-full rounded-md px-3 py-2 text-sm font-medium">
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wide opacity-75 mb-1.5">1. Prediction Mode</label>
+                <select id="mode" onchange="onFormEdited(); toggleInputs();"
+                    class="studio-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
                     <option value="college" selected>Predict College for Selected Branch</option>
                     <option value="both">Two-Stage (Course ➔ College)</option>
                     <option value="course">Predict Course (Given College)</option>
                 </select>
             </div>
 
-            <div class="mb-4">
-                <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Merit Number</label>
-                <input type="number" id="merit_no" value="12477" min="1" max="250000" onchange="runPrediction()"
-                    class="pbi-input w-full rounded-md px-3 py-2 text-sm" />
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wide opacity-75 mb-1.5">2. Merit Number</label>
+                <input type="number" id="merit_no" value="12477" min="1" max="300000" oninput="onFormEdited()"
+                    placeholder="Enter your CAP Merit No"
+                    class="studio-input w-full rounded-xl px-3.5 py-2 text-sm font-medium" />
             </div>
 
-            <div class="mb-4">
-                <div class="flex justify-between text-xs font-semibold uppercase opacity-75 mb-1">
-                    <span>MHT-CET Percentile</span>
-                    <span id="pctVal" class="font-bold">72.70%</span>
+            <div class="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60">
+                <div class="flex justify-between items-center text-xs font-bold uppercase tracking-wide opacity-80 mb-1.5">
+                    <span>3. MHT-CET Percentile</span>
+                    <span id="pctVal" class="text-sm font-extrabold">72.70%</span>
                 </div>
                 <input type="range" id="percentile" min="0" max="100" step="0.05" value="72.70"
-                    oninput="document.getElementById('pctVal').innerText = parseFloat(this.value).toFixed(2) + '%'"
-                    onchange="runPrediction()" class="w-full cursor-pointer" />
+                    oninput="document.getElementById('pctVal').innerText = parseFloat(this.value).toFixed(2) + '%'; onFormEdited();"
+                    class="w-full cursor-pointer" />
             </div>
 
-            <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Gender</label>
-                    <select id="gender" onchange="runPrediction()" class="pbi-input w-full rounded-md px-2.5 py-1.5 text-sm">
+                    <label class="block text-xs font-bold uppercase tracking-wide opacity-75 mb-1.5">4. Gender</label>
+                    <select id="gender" onchange="onFormEdited()" class="studio-input w-full rounded-xl px-3 py-2 text-sm font-medium">
                         <option value="0">0 - Female</option>
                         <option value="1" selected>1 - Male</option>
                         <option value="2">2 - Other</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Category</label>
-                    <select id="category" onchange="runPrediction()" class="pbi-input w-full rounded-md px-2.5 py-1.5 text-sm">
+                    <label class="block text-xs font-bold uppercase tracking-wide opacity-75 mb-1.5">5. Category</label>
+                    <select id="category" onchange="onFormEdited()" class="studio-input w-full rounded-xl px-3 py-2 text-sm font-medium">
                         <option value="0">0 - OPEN</option>
                         <option value="1">1 - OBC</option>
                         <option value="2">2 - EWS</option>
@@ -354,9 +371,9 @@ HTML_TEMPLATE = """
                 </div>
             </div>
 
-            <div class="mb-4">
-                <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Seat Allotted</label>
-                <select id="seat_allotted" onchange="runPrediction()" class="pbi-input w-full rounded-md px-3 py-1.5 text-sm">
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wide opacity-75 mb-1.5">6. Seat Allotted Type</label>
+                <select id="seat_allotted" onchange="onFormEdited()" class="studio-input w-full rounded-xl px-3.5 py-2 text-sm font-medium">
                     <option value="0">0 - GOPENS</option>
                     <option value="1">1 - LOPENS</option>
                     <option value="2">2 - GOBCS</option>
@@ -366,90 +383,90 @@ HTML_TEMPLATE = """
                 </select>
             </div>
 
-            <div id="courseInputBox" class="mb-4">
-                <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Select Branch / Course</label>
-                <select id="known_course" onchange="runPrediction()" class="pbi-input w-full rounded-md px-2.5 py-1.5 text-sm">
+            <div id="courseInputBox">
+                <label class="block text-xs font-bold uppercase tracking-wide opacity-75 mb-1.5">7. Branch / Course</label>
+                <select id="known_course" onchange="onFormEdited()" class="studio-input w-full rounded-xl px-3 py-2 text-sm font-medium">
                     {% for cid, cname in course_options %}
                     <option value="{{ cid }}" {% if cid == 0 %}selected{% endif %}>{{ cid }} - {{ cname }}</option>
                     {% endfor %}
                 </select>
             </div>
 
-            <div id="clgInputBox" class="mb-4">
-                <label class="block text-xs font-semibold uppercase opacity-75 mb-1">Input Institute</label>
-                <select id="known_clg" onchange="runPrediction()" class="pbi-input w-full rounded-md px-2.5 py-1.5 text-sm">
+            <div id="clgInputBox">
+                <label class="block text-xs font-bold uppercase tracking-wide opacity-75 mb-1.5">8. Preferred / Reference Institute</label>
+                <select id="known_clg" onchange="onFormEdited()" class="studio-input w-full rounded-xl px-3 py-2 text-sm font-medium">
                     {% for clgid, clgname in college_options %}
                     <option value="{{ clgid }}" {% if clgid == 2 %}selected{% endif %}>{{ clgid }} - {{ clgname }}</option>
                     {% endfor %}
                 </select>
             </div>
 
-            <button type="button" onclick="runPrediction()"
-                class="w-full bg-[#F2C811] hover:brightness-95 text-black font-bold py-2.5 rounded-md shadow-sm text-sm transition cursor-pointer">
-                ⚡ Run Live Prediction
+            <button id="predictBtn" type="button" onclick="runPrediction()"
+                class="btn-primary-action w-full font-extrabold py-3 px-4 rounded-xl shadow-md text-sm tracking-wide transition cursor-pointer mt-2">
+                🚀 Generate Recommendations
             </button>
         </aside>
 
-        <!-- RIGHT POWER BI REPORT CANVAS -->
-        <main class="flex-1 p-6 space-y-6 overflow-y-auto">
-            <!-- COMBINED COLLEGE + COURSE BANNER -->
-            <div class="pbi-panel rounded-lg border p-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <!-- RIGHT ANALYTICS CANVAS -->
+        <main class="flex-1 p-5 sm:p-7 space-y-6 overflow-y-auto">
+            <!-- MATCH BANNER -->
+            <div class="studio-card p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider opacity-65">Predicted College + Selected Branch Match</span>
-                    <h2 id="comboMatchTitle" class="text-base sm:text-lg font-extrabold mt-0.5">Loading match...</h2>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest opacity-60">Recommended Institute & Branch Match</span>
+                    <h2 id="comboMatchTitle" class="text-lg sm:text-xl font-extrabold mt-1">Click "Generate Recommendations" to view results</h2>
                 </div>
-                <span id="modeBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900 self-start md:self-center">
-                    Selected Branch Active
+                <span id="modeBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-500/30 self-start md:self-center">
+                    Awaiting Final Inputs
                 </span>
             </div>
 
-            <!-- 2 KPI CARDS ROW (CONFIDENCE CARDS REMOVED) -->
+            <!-- 2 KPI CARDS -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="pbi-card p-5">
-                    <p class="text-xs font-bold uppercase opacity-65">Predicted Institute</p>
-                    <p id="kpiClgName" class="text-xl font-extrabold mt-1 leading-snug">--</p>
-                    <p id="kpiClgId" class="text-xs opacity-60 mt-1 font-mono">Class ID: --</p>
+                <div class="studio-card kpi-accent-gold p-5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider opacity-60">Predicted Institute</p>
+                    <p id="kpiClgName" class="text-xl font-extrabold mt-1.5 leading-snug">--</p>
+                    <p id="kpiClgId" class="text-xs opacity-60 mt-1.5 font-mono">Class ID: --</p>
                 </div>
-                <div class="pbi-card pbi-card-teal p-5">
-                    <p class="text-xs font-bold uppercase opacity-65">Branch / Course</p>
-                    <p id="kpiCourseName" class="text-xl font-extrabold mt-1 leading-snug">--</p>
-                    <p id="kpiCourseId" class="text-xs opacity-60 mt-1 font-mono">Class ID: --</p>
+                <div class="studio-card kpi-accent-teal p-5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider opacity-60">Selected / Predicted Branch</p>
+                    <p id="kpiCourseName" class="text-xl font-extrabold mt-1.5 leading-snug">--</p>
+                    <p id="kpiCourseId" class="text-xs opacity-60 mt-1.5 font-mono">Class ID: --</p>
                 </div>
             </div>
 
-            <!-- CHARTS ROW 1: TOP RECOMMENDATIONS WITH NAMES -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="pbi-panel p-5 rounded-lg shadow-sm border">
+            <!-- RECOMMENDATION BAR CHARTS -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <div class="studio-card p-5">
                     <div class="flex justify-between items-center mb-3">
-                        <h3 class="text-sm font-bold">🏛️ Top 10 Institute Recommendations (%)</h3>
-                        <span class="text-xs opacity-60">Named Institutes</span>
+                        <h3 class="text-sm font-extrabold">🏛️ Top 10 Recommended Institutes (%)</h3>
+                        <span class="text-xs font-medium opacity-60">Updated on Submit</span>
                     </div>
                     <div class="h-80"><canvas id="clgChart"></canvas></div>
                 </div>
-                <div class="pbi-panel p-5 rounded-lg shadow-sm border">
+                <div class="studio-card p-5">
                     <div class="flex justify-between items-center mb-3">
-                        <h3 class="text-sm font-bold">📚 Top 10 Course Recommendations (%)</h3>
-                        <span class="text-xs opacity-60">Named Courses</span>
+                        <h3 class="text-sm font-extrabold">📚 Top 10 Recommended Branches (%)</h3>
+                        <span class="text-xs font-medium opacity-60">Updated on Submit</span>
                     </div>
                     <div class="h-80"><canvas id="courseChart"></canvas></div>
                 </div>
             </div>
 
-            <!-- CHARTS ROW 2: FEATURE IMPORTANCE & NAMED MATCHES TABLE -->
+            <!-- FEATURE IMPORTANCE & RANKED TABLE -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="pbi-panel lg:col-span-2 p-5 rounded-lg shadow-sm border">
-                    <h3 class="text-sm font-bold mb-3">🔍 Random Forest Feature Importance</h3>
+                <div class="studio-card lg:col-span-2 p-5">
+                    <h3 class="text-sm font-extrabold mb-3">🔍 Model Feature Importance</h3>
                     <div class="h-64"><canvas id="fiChart"></canvas></div>
                 </div>
-                <div class="pbi-panel p-5 rounded-lg shadow-sm border overflow-x-auto">
-                    <h3 class="text-sm font-bold mb-3">📋 Top Ranked Matches (With Names)</h3>
+                <div class="studio-card p-5 overflow-x-auto">
+                    <h3 class="text-sm font-extrabold mb-3">📋 Top Ranked Matches</h3>
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
                             <tr class="border-b-2 border-[var(--border-subtle)] opacity-70 uppercase">
                                 <th class="py-2">Rank</th>
                                 <th class="py-2">Type</th>
-                                <th class="py-2">Institute / Course</th>
-                                <th class="py-2 text-right">Prob</th>
+                                <th class="py-2">Name</th>
+                                <th class="py-2 text-right">Share</th>
                             </tr>
                         </thead>
                         <tbody id="summaryTable" class="divide-y divide-[var(--border-subtle)]"></tbody>
@@ -461,40 +478,18 @@ HTML_TEMPLATE = """
 
     <script>
         const THEME_PALETTES = {
-            pbi: { primary: '#F2C811', secondary: '#01B8AA', quaternary: '#374649', grid: 'rgba(0,0,0,0.08)', tick: '#323130' },
-            ocean: { primary: '#00A8E8', secondary: '#007EA7', quaternary: '#1B4965', grid: 'rgba(15,41,66,0.08)', tick: '#0F2942' },
-            emerald: { primary: '#10B981', secondary: '#0D9488', quaternary: '#1E3A34', grid: 'rgba(16,42,35,0.08)', tick: '#102A23' },
-            midnight: { primary: '#F2C811', secondary: '#2DD4BF', quaternary: '#818CF8', grid: 'rgba(255,255,255,0.08)', tick: '#E2E8F0' }
+            pbi: { primary: '#F59E0B', secondary: '#0D9488', quaternary: '#334155', grid: 'rgba(15,23,42,0.07)', tick: '#1E293B' },
+            ocean: { primary: '#0EA5E9', secondary: '#0284C7', quaternary: '#1E3A8A', grid: 'rgba(11,37,69,0.08)', tick: '#0B2545' },
+            emerald: { primary: '#10B981', secondary: '#059669', quaternary: '#064E3B', grid: 'rgba(6,44,34,0.08)', tick: '#062C22' },
+            midnight: { primary: '#FBBF24', secondary: '#2DD4BF', quaternary: '#818CF8', grid: 'rgba(248,250,252,0.08)', tick: '#E2E8F0' }
         };
 
         let currentTheme = 'pbi';
         let clgChartInstance = null, courseChartInstance = null, fiChartInstance = null;
+        let lastSubmittedPayload = null;
 
-        function setTheme(themeName) {
-            currentTheme = THEME_PALETTES[themeName] ? themeName : 'pbi';
-            document.body.setAttribute('data-theme', currentTheme);
-            document.querySelectorAll('.theme-pill').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.t === currentTheme);
-            });
-            runPrediction();
-        }
-
-        function toggleInputs() {
-            const mode = document.getElementById('mode').value;
-            document.getElementById('courseInputBox').style.display = (mode === 'course') ? 'none' : 'block';
-            document.getElementById('clgInputBox').style.display = (mode === 'college') ? 'none' : 'block';
-            document.getElementById('modeBadge').innerText =
-                mode === 'college' ? 'Selected Branch Locked' :
-                mode === 'both' ? 'Two-Stage Inference' : 'Course Prediction Mode';
-        }
-
-        function shortLabel(text, maxLen = 34) {
-            if (!text) return '';
-            return text.length > maxLen ? text.slice(0, maxLen - 1) + '…' : text;
-        }
-
-        async function runPrediction() {
-            const payload = {
+        function currentFormPayload() {
+            return {
                 mode: document.getElementById('mode').value,
                 merit_no: parseFloat(document.getElementById('merit_no').value) || 1,
                 percentile: parseFloat(document.getElementById('percentile').value) || 0,
@@ -504,106 +499,175 @@ HTML_TEMPLATE = """
                 known_course: parseInt(document.getElementById('known_course').value) || 0,
                 known_clg: parseInt(document.getElementById('known_clg').value) || 0
             };
-
-            const res = await fetch('/api/predict', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            const pal = THEME_PALETTES[currentTheme];
-
-            document.getElementById('comboMatchTitle').innerText = data.combo_match;
-            document.getElementById('kpiClgName').innerText = data.pred_clg_name;
-            document.getElementById('kpiClgId').innerText = 'Class ID: ' + data.pred_clg;
-            document.getElementById('kpiCourseName').innerText = data.pred_course_name;
-            document.getElementById('kpiCourseId').innerText = 'Class ID: ' + data.pred_course;
-
-            const chartOpts = {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            title: (items) => {
-                                const idx = items[0].dataIndex;
-                                return items[0].dataset._fullNames[idx];
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: { grid: { color: pal.grid }, ticks: { color: pal.tick } },
-                    y: { grid: { display: false }, ticks: { color: pal.tick, font: { size: 11 } } }
-                }
-            };
-
-            if (clgChartInstance) clgChartInstance.destroy();
-            clgChartInstance = new Chart(document.getElementById('clgChart'), {
-                type: 'bar',
-                data: {
-                    labels: data.top_clgs.map(x => shortLabel(x.name, 30)),
-                    datasets: [{
-                        label: 'Probability (%)',
-                        data: data.top_clgs.map(x => x.prob),
-                        _fullNames: data.top_clgs.map(x => `${x.name} (ID ${x.id})`),
-                        backgroundColor: pal.secondary,
-                        borderRadius: 4
-                    }]
-                },
-                options: chartOpts
-            });
-
-            if (courseChartInstance) courseChartInstance.destroy();
-            courseChartInstance = new Chart(document.getElementById('courseChart'), {
-                type: 'bar',
-                data: {
-                    labels: data.top_courses.map(x => shortLabel(x.name, 30)),
-                    datasets: [{
-                        label: 'Probability (%)',
-                        data: data.top_courses.map(x => x.prob),
-                        _fullNames: data.top_courses.map(x => `${x.name} (ID ${x.id})`),
-                        backgroundColor: pal.primary,
-                        borderRadius: 4
-                    }]
-                },
-                options: chartOpts
-            });
-
-            if (fiChartInstance) fiChartInstance.destroy();
-            fiChartInstance = new Chart(document.getElementById('fiChart'), {
-                type: 'bar',
-                data: {
-                    labels: data.feature_importance.labels,
-                    datasets: [
-                        { label: 'College Model', data: data.feature_importance.clg, backgroundColor: pal.secondary },
-                        { label: 'Course Model', data: data.feature_importance.course, backgroundColor: pal.quaternary }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: pal.tick } } },
-                    scales: {
-                        x: { grid: { color: pal.grid }, ticks: { color: pal.tick } },
-                        y: { grid: { color: pal.grid }, ticks: { color: pal.tick } }
-                    }
-                }
-            });
-
-            const tbody = document.getElementById('summaryTable');
-            tbody.innerHTML = '';
-            data.top_clgs.slice(0, 4).forEach((item, idx) => {
-                tbody.innerHTML += `<tr><td class="py-1.5 font-semibold">#${idx+1}</td><td class="py-1.5 opacity-75">College</td><td class="py-1.5 font-medium" title="${item.name}">${shortLabel(item.name, 26)}</td><td class="py-1.5 text-right font-bold">${item.prob}%</td></tr>`;
-            });
-            data.top_courses.slice(0, 4).forEach((item, idx) => {
-                tbody.innerHTML += `<tr><td class="py-1.5 font-semibold">#${idx+1}</td><td class="py-1.5 opacity-75">Course</td><td class="py-1.5 font-medium" title="${item.name}">${shortLabel(item.name, 26)}</td><td class="py-1.5 text-right font-bold">${item.prob}%</td></tr>`;
-            });
         }
 
-        window.onload = () => { toggleInputs(); runPrediction(); };
+        function onFormEdited() {
+            document.getElementById('pendingBanner').classList.remove('hidden');
+            const badge = document.getElementById('modeBadge');
+            badge.innerText = 'Inputs Modified — Click Generate';
+            badge.className = 'text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-800 border border-amber-500/40 self-start md:self-center';
+        }
+
+        function setTheme(themeName) {
+            currentTheme = THEME_PALETTES[themeName] ? themeName : 'pbi';
+            document.body.setAttribute('data-theme', currentTheme);
+            document.querySelectorAll('.theme-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.t === currentTheme);
+            });
+            if (lastSubmittedPayload) {
+                renderFromPayload(lastSubmittedPayload);
+            }
+        }
+
+        function toggleInputs() {
+            const mode = document.getElementById('mode').value;
+            document.getElementById('courseInputBox').style.display = (mode === 'course') ? 'none' : 'block';
+            document.getElementById('clgInputBox').style.display = (mode === 'college') ? 'none' : 'block';
+        }
+
+        function resetDefaults() {
+            document.getElementById('mode').value = 'college';
+            document.getElementById('merit_no').value = '12477';
+            document.getElementById('percentile').value = '72.70';
+            document.getElementById('pctVal').innerText = '72.70%';
+            document.getElementById('gender').value = '1';
+            document.getElementById('category').value = '3';
+            document.getElementById('seat_allotted').value = '25';
+            document.getElementById('known_course').value = '0';
+            document.getElementById('known_clg').value = '2';
+            toggleInputs();
+            runPrediction();
+        }
+
+        function shortLabel(text, maxLen = 30) {
+            if (!text) return '';
+            return text.length > maxLen ? text.slice(0, maxLen - 1) + '…' : text;
+        }
+
+        async function renderFromPayload(payload) {
+            const btn = document.getElementById('predictBtn');
+            btn.disabled = true;
+            btn.innerText = '⏳ Computing Recommendations...';
+
+            try {
+                const res = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                const pal = THEME_PALETTES[currentTheme];
+
+                document.getElementById('pendingBanner').classList.add('hidden');
+                const badge = document.getElementById('modeBadge');
+                badge.innerText = payload.mode === 'college' ? 'Selected Branch Locked' :
+                                payload.mode === 'both' ? 'Two-Stage Inference' : 'Course Prediction Mode';
+                badge.className = 'text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 self-start md:self-center';
+
+                document.getElementById('comboMatchTitle').innerText = data.combo_match;
+                document.getElementById('kpiClgName').innerText = data.pred_clg_name;
+                document.getElementById('kpiClgId').innerText = 'Class ID: ' + data.pred_clg;
+                document.getElementById('kpiCourseName').innerText = data.pred_course_name;
+                document.getElementById('kpiCourseId').innerText = 'Class ID: ' + data.pred_course;
+
+                const chartOpts = {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => {
+                                    const idx = items[0].dataIndex;
+                                    return items[0].dataset._fullNames[idx];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { color: pal.grid }, ticks: { color: pal.tick } },
+                        y: { grid: { display: false }, ticks: { color: pal.tick, font: { size: 11, weight: '600' } } }
+                    }
+                };
+
+                if (clgChartInstance) clgChartInstance.destroy();
+                clgChartInstance = new Chart(document.getElementById('clgChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.top_clgs.map(x => shortLabel(x.name, 28)),
+                        datasets: [{
+                            label: 'Probability (%)',
+                            data: data.top_clgs.map(x => x.prob),
+                            _fullNames: data.top_clgs.map(x => `${x.name} (ID ${x.id})`),
+                            backgroundColor: pal.secondary,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: chartOpts
+                });
+
+                if (courseChartInstance) courseChartInstance.destroy();
+                courseChartInstance = new Chart(document.getElementById('courseChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.top_courses.map(x => shortLabel(x.name, 28)),
+                        datasets: [{
+                            label: 'Probability (%)',
+                            data: data.top_courses.map(x => x.prob),
+                            _fullNames: data.top_courses.map(x => `${x.name} (ID ${x.id})`),
+                            backgroundColor: pal.primary,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: chartOpts
+                });
+
+                if (fiChartInstance) fiChartInstance.destroy();
+                fiChartInstance = new Chart(document.getElementById('fiChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.feature_importance.labels,
+                        datasets: [
+                            { label: 'College Model', data: data.feature_importance.clg, backgroundColor: pal.secondary, borderRadius: 4 },
+                            { label: 'Course Model', data: data.feature_importance.course, backgroundColor: pal.quaternary, borderRadius: 4 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: pal.tick } } },
+                        scales: {
+                            x: { grid: { color: pal.grid }, ticks: { color: pal.tick } },
+                            y: { grid: { color: pal.grid }, ticks: { color: pal.tick } }
+                        }
+                    }
+                });
+
+                const tbody = document.getElementById('summaryTable');
+                tbody.innerHTML = '';
+                data.top_clgs.slice(0, 4).forEach((item, idx) => {
+                    tbody.innerHTML += `<tr><td class="py-2 font-bold">#${idx+1}</td><td class="py-2 opacity-75">College</td><td class="py-2 font-semibold" title="${item.name}">${shortLabel(item.name, 24)}</td><td class="py-2 text-right font-extrabold">${item.prob}%</td></tr>`;
+                });
+                data.top_courses.slice(0, 4).forEach((item, idx) => {
+                    tbody.innerHTML += `<tr><td class="py-2 font-bold">#${idx+1}</td><td class="py-2 opacity-75">Course</td><td class="py-2 font-semibold" title="${item.name}">${shortLabel(item.name, 24)}</td><td class="py-2 text-right font-extrabold">${item.prob}%</td></tr>`;
+                });
+            } finally {
+                btn.disabled = false;
+                btn.innerText = '🚀 Generate Recommendations';
+            }
+        }
+
+        async function runPrediction() {
+            const payload = currentFormPayload();
+            lastSubmittedPayload = payload;
+            await renderFromPayload(payload);
+        }
+
+        window.onload = () => {
+            toggleInputs();
+            runPrediction();
+        };
     </script>
 </body>
 </html>
