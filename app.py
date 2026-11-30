@@ -274,7 +274,6 @@ HTML_TEMPLATE = """
 
 
 def _predict_with_model(model, row_values):
-    # Uses numpy array directly to avoid pandas overhead and keep bundle lean
     arr = np.asarray([row_values], dtype=float)
     pred = int(model.predict(arr)[0])
     probs = model.predict_proba(arr)[0]
