@@ -1,4 +1,4 @@
-# MHT-CET College & Course Predictor 
+<img width="1832" height="950" alt="Screenshot 2026-11-30 162655" src="https://github.com/user-attachments/assets/c59c5b32-9908-4032-a50a-b0e9b88397c8" /># MHT-CET College & Course Predictor 
 
 **A Machine Learning-based Web Application to Predict Engineering Colleges and Courses using MHT-CET Admission Data.**
 
@@ -188,7 +188,18 @@ Use the local URL displayed in the terminal to open the application.
 
 *The run command depends on the framework used in `app.py`. If the project uses Streamlit, use `streamlit run app.py` instead.*
 
-## 11. Learning Outcomes
+## 11. Application Screenshots
+
+
+
+
+
+
+
+
+
+
+## 12. Learning Outcomes
 
 Through this project, I gained practical experience in:
 
@@ -200,7 +211,7 @@ Through this project, I gained practical experience in:
 - Connecting machine learning models to a web application.
 - Understanding how data-driven predictions can support student decisions.
 
-## 12. Future Enhancements
+## 13. Future Enhancements
 
 - Improve prediction performance through model tuning.
 - Add more historical CAP admission datasets.
@@ -209,7 +220,7 @@ Through this project, I gained practical experience in:
 - Add model evaluation reports and visualizations.
 - Make predictions more informative with confidence and ranking explanations.
 
-## 13. Disclaimer
+## 14. Disclaimer
 
 This application provides predictions based on historical MHT-CET CAP admission data. Actual college and course allotment depends on current-year cutoffs, seat availability, reservation rules, preferences, and official admission procedures.
 
