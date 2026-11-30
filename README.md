@@ -1,4 +1,4 @@
-<img width="1832" height="950" alt="Screenshot 2026-11-30 162655" src="https://github.com/user-attachments/assets/c59c5b32-9908-4032-a50a-b0e9b88397c8" /># MHT-CET College & Course Predictor 
+# MHT-CET College & Course Predictor 
 
 **A Machine Learning-based Web Application to Predict Engineering Colleges and Courses using MHT-CET Admission Data.**
 
@@ -190,13 +190,7 @@ Use the local URL displayed in the terminal to open the application.
 
 ## 11. Application Screenshots
 
-
-
-
-
-
-
-
+<img width="1832" height="950" alt="Screenshot 2026-11-30 162655" src="https://github.com/user-attachments/assets/22aae6cd-a007-4adb-86ca-cfd92e458808" />
 
 
 ## 12. Learning Outcomes
